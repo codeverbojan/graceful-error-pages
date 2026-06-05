@@ -110,30 +110,27 @@ actually called or a fatal error occurs. There is zero performance impact on nor
 == Changelog ==
 
 = 1.0.7 =
-* Fix: Replace inline onclick handlers with wp_print_inline_script_tag
-
+* Fix: Use wp_print_inline_script_tag for back-button navigation
 
 = 1.0.6 =
-* Fix: Increase PHPStan memory limit to 1G for CI
-
+* Maintenance: Internal build improvements
 
 = 1.0.5 =
-* Fix: Remove dead sanitizer wrappers, add request method check
-
+* Security: Add request method verification to preview endpoint
 
 = 1.0.4 =
-* Fix: Wp.org compliance — use wp_enqueue_style for all CSS output
-
+* Fix: Use WordPress enqueue system for all CSS output
 
 = 1.0.3 =
-* Fix author metadata and plugin URI across all files
+* Updated author metadata and plugin URI
 
 = 1.0.2 =
-* Add FSE/block theme brand color detection, fix PCP warnings
-
+* Added FSE/block theme brand color detection
+* Fixed Plugin Check warnings
 
 = 1.0.1 =
-* Add @wordpress/scripts build process, rename prefix to gcep, upgrade PHPStan 2
+* Added @wordpress/scripts build process
+* Renamed prefix to gcep for wp.org compliance
 
 
 = 1.0.0 =
@@ -149,25 +146,25 @@ actually called or a fatal error occurs. There is zero performance impact on nor
 == Upgrade Notice ==
 
 = 1.0.7 =
-Replace inline onclick handlers with wp_print_inline_script_tag
+Use wp_print_inline_script_tag for back-button navigation.
 
 = 1.0.6 =
-Increase PHPStan memory limit to 1G for CI
+Internal build improvements.
 
 = 1.0.5 =
-Remove dead sanitizer wrappers, add request method check
+Security: request method verification on preview endpoint.
 
 = 1.0.4 =
-Wp.org compliance — use wp_enqueue_style for all CSS output
+Use WordPress enqueue system for all CSS output.
 
 = 1.0.3 =
-Fix author metadata and plugin URI
+Updated author metadata and plugin URI.
 
 = 1.0.2 =
-Add FSE/block theme brand color detection, fix PCP warnings
+FSE/block theme brand color detection, Plugin Check fixes.
 
 = 1.0.1 =
-Add @wordpress/scripts build process, rename prefix to gcep, upgrade PHPStan 2
+Build process and prefix rename for wp.org compliance.
 
 = 1.0.0 =
 Initial release.
