@@ -105,5 +105,6 @@ jobs:
           SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
           SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
           SLUG: graceful-error-pages
+          VERSION: ${{ steps.version.outputs.version }}
           BUILD_DIR: build/graceful-error-pages
           ASSETS_DIR: .wordpress-org

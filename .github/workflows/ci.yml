@@ -81,8 +81,6 @@ jobs:
     name: Plugin Check
     if: inputs.full
     runs-on: ubuntu-latest
-    # Upstream bug: wordpress/plugin-check-action#579 — wp-env fails on new runner image.
-    continue-on-error: true
     steps:
       - uses: actions/checkout@v6
 
@@ -109,11 +107,35 @@ jobs:
           mkdir -p build/graceful-error-pages
           rsync -rc --exclude-from=.distignore . build/graceful-error-pages/
 
+      # Inlined plugin-check steps to work around wordpress/plugin-check-action#579
+      # (wp-env URL downloads silently fail on new GitHub runner images).
+      - name: Create wp-env config
+        run: |
+          cat > .wp-env.json << 'EOF'
+          {
+            "core": null,
+            "port": 8880,
+            "plugins": [ "./build/graceful-error-pages" ],
+            "config": { "WP_DEBUG": true }
+          }
+          EOF
+
+      - name: Start wp-env
+        run: npx wp-env start
+
+      - name: Install and activate Plugin Check
+        run: npx wp-env run cli wp plugin install plugin-check --activate
+
       - name: Run plugin check
-        uses: wordpress/plugin-check-action@v1
-        with:
-          build-dir: build/graceful-error-pages
-          ignore-warnings: true
+        run: |
+          npx wp-env run cli wp plugin check graceful-error-pages \
+            --format=csv \
+            --ignore-warnings \
+            --exclude-directories=.git,.github,.claude,.husky,node_modules,vendor,tests,bin,docs,assets/src
+
+      - name: Stop wp-env
+        if: always()
+        run: npx wp-env stop
 
   build:
     name: Build
