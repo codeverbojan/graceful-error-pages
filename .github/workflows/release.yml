@@ -107,3 +107,4 @@ jobs:
           SLUG: graceful-error-pages
           BUILD_DIR: build/graceful-error-pages
           ASSETS_DIR: .wordpress-org
+          DRY_RUN: true
