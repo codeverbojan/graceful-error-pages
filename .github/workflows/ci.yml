@@ -81,6 +81,8 @@ jobs:
     name: Plugin Check
     if: inputs.full
     runs-on: ubuntu-latest
+    # Upstream bug: wordpress/plugin-check-action#579 — wp-env fails on new runner image.
+    continue-on-error: true
     steps:
       - uses: actions/checkout@v6
 
